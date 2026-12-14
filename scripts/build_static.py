@@ -117,6 +117,7 @@ th:first-child,td:first-child{{text-align:left}}
 ul.m{{padding-left:1.2em;max-width:78ch}}ul.m li{{margin-bottom:8px}}
 code{{font-size:13px;overflow-wrap:anywhere}}
 footer{{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:var(--mute)}}
+footer a{{color:var(--slate)}}
 @media(max-width:640px){{.row{{grid-template-columns:minmax(0,1fr)}}.fig{{border-right:0;border-bottom:1px solid var(--rule)}}}}
 </style></head><body><main>
 <span class="tab">xStocks on Solana · snapshot 14 Dec 2026</span>
@@ -179,7 +180,7 @@ footer{{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:v
 {fact_rows}
 </tbody></table></div>
 </section>
-<footer>Data read 14 Dec 2026 (snapshot slot 481,511,569; activity window 7–14 Dec 2026). Scripts and raw CSVs accompany this submission.</footer>
+<footer>Data read 14 Dec 2026 (snapshot slot 481,511,569; activity window 7–14 Dec 2026). Code, raw CSVs and instructions to rerun everything: <a href="https://github.com/Fedexyz/Securitize-exercise-">github.com/Fedexyz/Securitize-exercise-</a>.</footer>
 </main></body></html>
 """
 open(os.path.join(D, "static.html"), "w").write(page)
