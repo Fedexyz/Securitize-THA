@@ -37,7 +37,7 @@ cp .env.example .env   # then put your key in .env
 ```
 
 ```bash
-./run_all.sh
+bash run_all.sh
 ```
 
 `run_all.sh` runs these steps in order. Each step can also be run on its own.
