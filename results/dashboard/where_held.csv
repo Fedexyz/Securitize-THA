@@ -1,0 +1,7 @@
+holder_type,usd,share_of_value_pct,share_of_circulating_pct,label_source
+Issuer (xStocks Minter wallet),370998645,42.9,,"Solscan public name + Jupiter ""dev"" field"
+Centralized exchanges,130483037,15.1,26.5,"Solscan labels: Kraken x2, OKX x2, Bybit, Gate"
+Large unlabeled wallets,100940833,11.7,20.5,No Solscan label (3 wallets)
+DeFi lending,41140681,4.8,8.3,"Solscan labels: Kamino x2, Jupiter Lend"
+Top-16 owners not yet labeled,29064602,3.4,5.9,2 wallets not checked on Solscan
+Long tail (all other holders),191219055,22.1,38.8,Holders outside the top 16

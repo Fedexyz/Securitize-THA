@@ -1,0 +1,11 @@
+category,metric,ci95_low,median,ci95_high
+DEX swap,tx,2276991,2425741,2591979
+DEX swap,usd,142746802,187231824,258177618
+other (no balance change of the mint),tx,2625299,2779089,2940105
+other (no balance change of the mint),usd,0,0,0
+wallet transfer,tx,511899,591726,675907
+wallet transfer,usd,29392422,71214864,143229817
+DeFi lending,tx,25417,64969,116122
+DeFi lending,usd,0,2257501,7527376
+CEX transfer,tx,766,3681,7984
+CEX transfer,usd,6592673,181483215,528016229

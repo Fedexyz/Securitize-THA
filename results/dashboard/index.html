@@ -1,0 +1,302 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.xs { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1080px; }
+.xs-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; text-transform: uppercase; margin: 0 0 var(--cds-gap-xs); }
+.xs-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 0 0 var(--cds-gap-md); }
+.xs-lede { font-size: 17px; line-height: 1.55; max-width: 62ch; margin: 0 0 var(--cds-gap-xl); }
+.xs-lede b, .xs-p b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.xs-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-xl); }
+.xs-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.xs-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.xs-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; margin: 0; min-height: 38px; }
+.xs-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; line-height: 1.4; }
+.xs-section { margin-bottom: var(--cds-gap-xl); }
+.xs-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.xs-sub { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 70ch; line-height: 1.5; }
+.xs-p { font-size: var(--cds-font-size-body); line-height: 1.6; max-width: 70ch; margin: 0 0 var(--cds-gap-sm); }
+.xs-chart { position: relative; min-height: 180px; }
+.xs-chart svg { display: block; overflow: visible; }
+.xs-chart text { font-family: var(--font-anthropic-sans); }
+.xs-lab { font-size: 13px; fill: var(--color-fg); }
+.xs-val { font-size: 12px; fill: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+.xs-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: 12px; line-height: 1.45; max-width: 260px; z-index: 5; }
+.xs-tip strong { display: block; font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
+.xs-tip span { color: var(--cds-text-secondary); }
+.xs-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; line-height: 1.45; max-width: 75ch; }
+.xs-err { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); padding: var(--cds-pad-md) 0; }
+.xs-answer { border-left: 3px solid var(--color-fg); padding-left: var(--cds-pad-lg); }
+.xs-tablewrap { overflow-x: auto; }
+.xs-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.xs-table th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.xs-table td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.xs-table th:first-child, .xs-table td:first-child { text-align: left; }
+.xs-details { margin-top: var(--cds-gap-lg); }
+.xs-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+.xs-details ul { padding-left: 1.2em; margin: var(--cds-gap-sm) 0; }
+.xs-details li { font-size: var(--cds-font-size-body); line-height: 1.55; margin-bottom: 6px; max-width: 75ch; }
+.xs-details code { font-size: 12px; }
+</style>
+
+<div class="xs" data-read lang="en">
+  <p class="xs-eyebrow">xStocks (Backed / Kraken) on Solana · snapshot 14 Dec 2026, slot 481,511,569</p>
+  <h1 class="xs-title" id="question">Do tokenized stocks actually move on-chain — and when they do, where do they go?</h1>
+
+  <p class="xs-lede" id="takeaway">Of <b data-draw="f-total" data-source="facts" data-field="value" data-where="metric=total_value_usd">—</b> of xStocks on Solana, <b data-draw="w-issuer" data-source="where_held" data-field="share_of_value_pct" data-where="holder_type=Issuer (xStocks Minter wallet)">—</b> has never left the issuer's wallet, and centralized exchanges hold <b data-draw="w-cex" data-source="where_held" data-field="share_of_circulating_pct" data-where="holder_type=Centralized exchanges">—</b> of the rest. There is plenty of on-chain activity — <b data-draw="f-tx" data-source="facts" data-field="value" data-where="metric=tx_ok_7d">—</b> successful transactions in 7 days — but <b data-draw="a-none" data-source="activity" data-field="share_pct" data-where="activity=Touches the token, moves none (bots, empty-account creation)">—</b> of them move no tokens at all, and only <b data-draw="a-wallet-lede" data-source="activity" data-field="share_pct" data-where="activity=Wallet-to-wallet transfer">—</b> are ordinary wallet-to-wallet transfers.</p>
+
+  <div class="xs-tiles">
+    <div class="xs-card" id="tile-value" data-embeddable>
+      <p class="xs-tile-label">Value on Solana (19 tokens)</p>
+      <p class="xs-tile-value dash-skeleton" data-draw="t-total" data-source="facts" data-field="value" data-where="metric=total_value_usd">—</p>
+      <p class="xs-tile-note">At Jupiter prices. ANTx excluded (issuer inventory).</p>
+    </div>
+    <div class="xs-card" id="tile-issuer" data-embeddable>
+      <p class="xs-tile-label">Still in the issuer's wallet</p>
+      <p class="xs-tile-value dash-skeleton" data-draw="t-issuer" data-source="where_held" data-field="share_of_value_pct" data-where="holder_type=Issuer (xStocks Minter wallet)">—</p>
+      <p class="xs-tile-note">Share of value held by the "xStocks Minter" wallet.</p>
+    </div>
+    <div class="xs-card" id="tile-tx" data-embeddable>
+      <p class="xs-tile-label">Successful transactions, last 7 days</p>
+      <p class="xs-tile-value dash-skeleton" data-draw="t-tx" data-source="facts" data-field="value" data-where="metric=tx_ok_7d">—</p>
+      <p class="xs-tile-note">Every transaction touching the 19 mints, counted in full.</p>
+    </div>
+    <div class="xs-card" id="tile-wallet" data-embeddable>
+      <p class="xs-tile-label">Wallet-to-wallet transfers</p>
+      <p class="xs-tile-value dash-skeleton" data-draw="t-wallet" data-source="activity" data-field="share_pct" data-where="activity=Wallet-to-wallet transfer">—</p>
+      <p class="xs-tile-note">Share of successful transactions, last 7 days. The rest are swaps, bots and lending.</p>
+    </div>
+  </div>
+
+  <section class="xs-section" id="where" data-embeddable>
+    <h2 class="xs-h2">Where the value sits</h2>
+    <p class="xs-sub">Share of total xStocks value by type of holder. Top owners labelled by the program that owns each account (node) and by their public Solscan label.</p>
+    <div class="xs-chart dash-skeleton" data-draw="chart-where" data-source="where_held"></div>
+    <p class="xs-note">No DEX pool is among the 25 largest owners. "Large unlabeled wallets" have no public label; one of them holds all 19 xStocks and may be an operational wallet.</p>
+  </section>
+
+  <section class="xs-section" id="moves" data-embeddable>
+    <h2 class="xs-h2">What the movement actually is</h2>
+    <p class="xs-sub">Share of successful transactions in the last 7 days, by what each one did. The total is a full count; the split comes from a random sample of 2,705 transactions. Whiskers show the 95% confidence interval.</p>
+    <div class="xs-chart dash-skeleton" data-draw="chart-moves" data-source="activity"></div>
+    <p class="xs-note">"Moves none" transactions call unlabeled, closed-source programs (the typical profile of arbitrage/MEV bots) or bulk-create empty token accounts. CEX transfers count only the six verified exchange wallets, so this share is a floor.</p>
+  </section>
+
+  <section class="xs-section" id="venues" data-embeddable>
+    <h2 class="xs-h2">Where trading happens</h2>
+    <p class="xs-sub">Estimated DEX volume over 7 days by venue, credited to the underlying pool rather than the aggregator that routed it.</p>
+    <div class="xs-chart dash-skeleton" data-draw="chart-venues" data-source="venues"></div>
+    <p class="xs-note">Estimated DEX volume: <b data-draw="f-dex" data-source="facts" data-field="value" data-where="metric=dex_volume_7d_usd">—</b> in 7 days (95% CI <span data-draw="f-dex-lo" data-source="facts" data-field="value" data-where="metric=dex_volume_7d_ci_low_usd">—</span> to <span data-draw="f-dex-hi" data-source="facts" data-field="value" data-where="metric=dex_volume_7d_ci_high_usd">—</span>), about <span data-draw="dex-daily" data-source="dex_daily" data-field="median" data-row="0">—</span> a day. Cross-check: Jupiter reports <span data-draw="f-jup" data-source="facts" data-field="value" data-where="metric=jupiter_volume_24h_usd">—</span> for the last 24h, inside that daily range. Jupiter's own off-chain classification counts only <span data-draw="organic" data-source="organic_share">—</span> of that 24h volume as organic, which agrees with the bot-heavy picture above.</p>
+  </section>
+
+  <section class="xs-section" id="answer">
+    <h2 class="xs-h2">Conclusion</h2>
+    <div class="xs-answer">
+      <p class="xs-p"><b>They move, but mostly not as investors.</b> Most of the value is parked: in the issuer's minting wallet, and in exchange custody where trades settle off-chain. What does move on-chain is dominated by automated market making and arbitrage on two venues, Raydium and Orca, plus bots that touch the token without moving it. Ordinary wallet-to-wallet transfers are <b data-draw="a-wallet" data-source="activity" data-field="share_pct" data-where="activity=Wallet-to-wallet transfer">—</b> of transactions, and DeFi lending — the use only a composable token allows — holds <b data-draw="w-lend" data-source="where_held" data-field="share_of_circulating_pct" data-where="holder_type=DeFi lending">—</b> of circulating value.</p>
+      <p class="xs-p">For an issuer, this means holder counts and raw transaction counts overstate distribution. The better signals are value outside issuer and exchange wallets, and organic volume.</p>
+    </div>
+  </section>
+
+  <section class="xs-section" id="tokens" data-embeddable>
+    <h2 class="xs-h2">By token</h2>
+    <p class="xs-sub">Holders are distinct owner wallets with a balance; the Jupiter column is an independent count, for checking.</p>
+    <div class="xs-tablewrap">
+      <table class="xs-table" data-source="tokens" data-row-key="token">
+        <thead><tr>
+          <th data-field="token">Token</th>
+          <th data-field="value_usd">Value</th>
+          <th data-field="issuer_share_pct">In issuer wallet</th>
+          <th data-field="circulating_usd">Circulating value</th>
+          <th data-field="holders">Holders (node)</th>
+          <th data-field="holders_jupiter">Holders (Jupiter)</th>
+        </tr></thead>
+        <tbody data-draw="tokens-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="xs-details" id="method">
+    <summary>Method, sources and checks</summary>
+    <ul>
+      <li><b>Source.</b> A Solana mainnet node (Helius RPC), queried directly. Supply via <code>getTokenSupply</code>; every token account of each mint via <code>getProgramAccounts</code> on Token-2022; activity via <code>getSignaturesForAddress</code> and <code>getTransaction</code>. Prices are Jupiter's <code>usdPrice</code>, the only off-chain input.</li>
+      <li><b>Checks.</b> Supply from the node equals an earlier independent node read for all 20 tokens, and the sum of all balances equals supply (0.0000% gap). Holder counts are within <span data-draw="f-hdiff" data-source="facts" data-field="value" data-where="metric=holders_max_diff_vs_jupiter_pct">—</span>% of Jupiter's for every token.</li>
+      <li><b>ANTx excluded.</b> Its supply is <span data-draw="f-antx" data-source="facts" data-field="value" data-where="metric=antx_supply">—</span> tokens, of which <span data-draw="f-antx-share" data-source="facts" data-field="value" data-where="metric=antx_issuer_share_pct">—</span>% sits in the issuer wallet: inventory, not distribution. At market price it would outweigh the other 19 combined.</li>
+      <li><b>Labels.</b> Each top owner has two sources: the program that owns the account (System Program = wallet; Kamino or Jupiter Lend = protocol) and its public name and tags on Solscan, read 14 Dec 2026. The issuer wallet is the "dev" of all 20 mints and is named "xStocks Minter" on Solscan.</li>
+      <li><b>Activity sample.</b> 150 random successful transactions per token, classified by the programs they call (17 DEX and aggregator programs, 5 lending programs). Failed transactions are excluded: on TSLAx 58% fail. USD figures are reported only for DEX swaps; rare categories have too few samples for a stable dollar estimate.</li>
+      <li><b>Not covered.</b> A monthly trend since launch (too costly to rebuild transaction by transaction from a node), and flows on other chains.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  const W = window;
+  W.xsFmt = {
+    usd: (v) => d3.format('$.3~s')(v).replace('G', 'B'),
+    num: (v) => d3.format('.3~s')(v).replace('G', 'B'),
+    int: (v) => d3.format(',')(Math.round(v)),
+    pct: (v) => d3.format('.1f')(v) + '%'
+  };
+  W.xsFact = (rows, m) => { const r = rows.find((x) => x.metric === m); return r ? +r.value : NaN; };
+
+  dash.calc('organic_share', {
+    title: 'Organic share of DEX volume (24h)',
+    description: 'Jupiter organic volume divided by Jupiter total volume, same 19 tokens.',
+    inputs: ['facts'],
+    fn: (facts) => {
+      const r = (m) => +(facts.find((x) => x.metric === m) || {}).value;
+      return r('jupiter_organic_volume_24h_usd') / r('jupiter_volume_24h_usd');
+    }
+  });
+  dash.calc('dex_daily', {
+    title: 'Estimated DEX volume per day',
+    description: 'The 7-day DEX volume estimate and its 95% interval, divided by 7.',
+    inputs: ['facts'],
+    fn: (facts) => {
+      const r = (m) => +(facts.find((x) => x.metric === m) || {}).value;
+      return [{ median: r('dex_volume_7d_usd') / 7, low: r('dex_volume_7d_ci_low_usd') / 7, high: r('dex_volume_7d_ci_high_usd') / 7 }];
+    }
+  });
+
+  function cell(name, src, pick, fmt) {
+    dash.draw(name, (el) => {
+      const d = dash.data(src);
+      el.classList.remove('dash-skeleton');
+      if (d.status !== 'ok') { el.textContent = '—'; return; }
+      const v = pick(d.data);
+      el.textContent = (v === null || v === undefined || Number.isNaN(v)) ? '—' : fmt(v);
+    });
+  }
+  const fact = (m) => (rows) => W.xsFact(rows, m);
+  const where = (k, f) => (rows) => { const r = rows.find((x) => x.holder_type === k); return r ? +r[f] : NaN; };
+  const act = (k) => (rows) => { const r = rows.find((x) => x.activity === k); return r ? +r.share_pct : NaN; };
+  const F = W.xsFmt;
+
+  cell('f-total', 'facts', fact('total_value_usd'), F.usd);
+  cell('t-total', 'facts', fact('total_value_usd'), F.usd);
+  cell('w-issuer', 'where_held', where('Issuer (xStocks Minter wallet)', 'share_of_value_pct'), F.pct);
+  cell('t-issuer', 'where_held', where('Issuer (xStocks Minter wallet)', 'share_of_value_pct'), F.pct);
+  cell('w-cex', 'where_held', where('Centralized exchanges', 'share_of_circulating_pct'), F.pct);
+  cell('w-lend', 'where_held', where('DeFi lending', 'share_of_circulating_pct'), F.pct);
+  cell('f-tx', 'facts', fact('tx_ok_7d'), F.num);
+  cell('t-tx', 'facts', fact('tx_ok_7d'), F.num);
+  cell('a-none', 'activity', act('Touches the token, moves none (bots, empty-account creation)'), F.pct);
+  cell('a-wallet', 'activity', act('Wallet-to-wallet transfer'), F.pct);
+  cell('organic', 'organic_share', (v) => v * 100, F.pct);
+  cell('t-wallet', 'activity', act('Wallet-to-wallet transfer'), F.pct);
+  cell('a-wallet-lede', 'activity', act('Wallet-to-wallet transfer'), F.pct);
+  cell('f-dex', 'facts', fact('dex_volume_7d_usd'), F.usd);
+  cell('f-dex-lo', 'facts', fact('dex_volume_7d_ci_low_usd'), F.usd);
+  cell('f-dex-hi', 'facts', fact('dex_volume_7d_ci_high_usd'), F.usd);
+  cell('f-jup', 'facts', fact('jupiter_volume_24h_usd'), F.usd);
+  cell('dex-daily', 'dex_daily', (rows) => +rows[0].median, F.usd);
+  cell('f-hdiff', 'facts', fact('holders_max_diff_vs_jupiter_pct'), (v) => d3.format('.2~f')(v));
+  cell('f-antx', 'facts', fact('antx_supply'), F.int);
+  cell('f-antx-share', 'facts', fact('antx_issuer_share_pct'), (v) => d3.format('.1f')(v));
+})();
+</script>
+
+<script>
+(function () {
+  // Horizontal bar chart drawn into el. o = {label, value, fmt, aria, ci: [loKey, hiKey], muted(row), tip(row) -> [title, line, ...]}
+  function barPath(x0, y, w, h, r) {
+    w = Math.max(0, w); r = Math.min(r, w, h / 2);
+    return 'M' + x0 + ',' + y + 'h' + (w - r) + 'a' + r + ',' + r + ' 0 0 1 ' + r + ',' + r + 'v' + (h - 2 * r) + 'a' + r + ',' + r + ' 0 0 1 ' + (-r) + ',' + r + 'h' + (-(w - r)) + 'z';
+  }
+  window.xsBars = function (el, rows, o) {
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth || 600);
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', o.aria).attr('width', W);
+    const probe = svg.append('g');
+    let maxL = 0, maxV = 0;
+    rows.forEach((r) => {
+      maxL = Math.max(maxL, probe.append('text').attr('class', 'xs-lab').text(r[o.label]).node().getComputedTextLength());
+      maxV = Math.max(maxV, probe.append('text').attr('class', 'xs-val').text(o.fmt(+r[o.value])).node().getComputedTextLength());
+    });
+    probe.remove();
+    const narrow = W < 560 || maxL > W * 0.42;
+    const labelW = narrow ? 0 : Math.ceil(maxL) + 14;
+    const barH = 18, rowH = narrow ? 46 : 32, top = 4, right = Math.ceil(maxV) + 12;
+    const H = top + rows.length * rowH;
+    svg.attr('height', H);
+    const hiVals = rows.map((r) => (o.ci && r[o.ci[1]] !== '' ? +r[o.ci[1]] : +r[o.value]));
+    const x = d3.scaleLinear().domain([0, d3.max(hiVals) || 1]).range([labelW, W - right]);
+    svg.append('line').attr('x1', labelW).attr('x2', labelW).attr('y1', 0).attr('y2', H).style('stroke', 'var(--cds-chart-axis)');
+    const tip = d3.select(el).append('div').attr('class', 'xs-tip').attr('hidden', '');
+    const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row')
+      .attr('transform', (d, i) => 'translate(0,' + (top + i * rowH) + ')');
+    const by = narrow ? 22 : (rowH - barH) / 2;
+    g.append('text').attr('class', 'xs-lab')
+      .attr('x', narrow ? 0 : labelW - 10).attr('y', narrow ? 13 : by + barH / 2)
+      .attr('dy', '0.35em').attr('text-anchor', narrow ? 'start' : 'end').text((d) => d[o.label]);
+    g.append('path').attr('d', (d) => barPath(labelW, by, x(+d[o.value]) - labelW, barH, 4))
+      .style('fill', (d) => (o.muted && o.muted(d) ? 'var(--cds-chart-muted)' : dash.colors[0]));
+    if (o.ci) {
+      const ci = g.filter((d) => d[o.ci[0]] !== '' && d[o.ci[1]] !== '');
+      ci.append('line').attr('x1', (d) => x(+d[o.ci[0]])).attr('x2', (d) => x(+d[o.ci[1]]))
+        .attr('y1', by + barH / 2).attr('y2', by + barH / 2).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
+      ['0', '1'].forEach((k) => ci.append('line').attr('x1', (d) => x(+d[o.ci[k]])).attr('x2', (d) => x(+d[o.ci[k]]))
+        .attr('y1', by + 4).attr('y2', by + barH - 4).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5));
+    }
+    g.append('text').attr('class', 'xs-val')
+      .attr('x', (d) => Math.max(x(+d[o.value]), o.ci && d[o.ci[1]] !== '' ? x(+d[o.ci[1]]) : 0) + 6)
+      .attr('y', by + barH / 2).attr('dy', '0.35em').text((d) => o.fmt(+d[o.value]));
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+      .on('pointerenter pointermove', function (ev, d) {
+        const lines = o.tip(d);
+        tip.selectAll('*').remove();
+        tip.append('strong').text(lines[0]);
+        lines.slice(1).forEach((t) => { tip.append('span').text(t); tip.append('br'); });
+        tip.attr('hidden', null);
+        const [mx, my] = d3.pointer(ev, el);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(0, mx + 12), el.clientWidth - tw) + 'px').style('top', (my + 14) + 'px');
+      })
+      .on('pointerleave', () => tip.attr('hidden', ''));
+  };
+
+  function chart(name, src, o) {
+    dash.draw(name, (el) => {
+      const d = dash.data(src);
+      if (d.status === 'loading') return;
+      el.classList.remove('dash-skeleton');
+      if (d.status === 'error') { el.replaceChildren(); const p = document.createElement('p'); p.className = 'xs-err'; p.textContent = 'This chart could not load its data.'; el.append(p); return; }
+      if (d.status !== 'ok') { el.textContent = '—'; return; }
+      window.xsBars(el, d.data, o);
+    });
+  }
+  const F = window.xsFmt;
+
+  chart('chart-where', 'where_held', {
+    label: 'holder_type', value: 'share_of_value_pct', fmt: F.pct,
+    aria: 'Horizontal bar chart of the share of xStocks value by holder type. The issuer wallet holds the largest share.',
+    muted: (d) => /Long tail|not yet labeled/.test(d.holder_type),
+    tip: (d) => [d.holder_type, F.usd(+d.usd) + ' · ' + F.pct(+d.share_of_value_pct) + ' of total value',
+      d.share_of_circulating_pct !== '' ? F.pct(+d.share_of_circulating_pct) + ' of value outside the issuer' : 'Excluded from circulating value',
+      'Label: ' + d.label_source]
+  });
+  chart('chart-moves', 'activity', {
+    label: 'activity', value: 'share_pct', fmt: F.pct, ci: ['ci95_low_pct', 'ci95_high_pct'],
+    aria: 'Horizontal bar chart of transaction types in the last 7 days. Transactions that move no tokens and DEX swaps dominate.',
+    tip: (d) => [d.activity, F.int(+d.est_transactions_7d) + ' transactions (estimated)',
+      d.ci95_low_pct !== '' ? '95% CI ' + F.pct(+d.ci95_low_pct) + ' – ' + F.pct(+d.ci95_high_pct) : 'Too few in the sample for an interval']
+  });
+  chart('chart-venues', 'venues', {
+    label: 'venue', value: 'share_pct', fmt: F.pct,
+    aria: 'Horizontal bar chart of DEX volume by venue over 7 days. Raydium CLMM leads, followed by Orca Whirlpools.',
+    muted: (d) => /^Other/.test(d.venue),
+    tip: (d) => [d.venue, F.usd(+d.est_usd_7d) + ' estimated volume, 7 days', F.pct(+d.share_pct) + ' of DEX volume']
+  });
+
+  dash.draw('tokens-body', (tb) => {
+    const d = dash.data('tokens');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      [r.token, F.usd(+r.value_usd), F.pct(+r.issuer_share_pct), F.usd(+r.circulating_usd), F.int(+r.holders), F.int(+r.holders_jupiter)]
+        .forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+      tb.append(tr);
+    });
+  });
+})();
+</script>

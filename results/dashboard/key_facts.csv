@@ -1,0 +1,12 @@
+metric,value,meaning,how_measured
+total_value_usd,863846853,Value of the 19 xStocks (ANTx excluded) at Jupiter prices,getTokenSupply (node) x Jupiter usdPrice
+circulating_value_usd,493107020,Value outside the issuer wallet,getTokenAccountsByOwner on issuer wallet (node)
+tx_ok_7d,5873544,"Successful transactions touching the 19 mints, last 7 days","getSignaturesForAddress per mint (node), full count"
+dex_volume_7d_usd,187231824,"Estimated DEX volume, last 7 days (bootstrap median)","Random sample of 2,705 tx, getTransaction (node)"
+dex_volume_7d_ci_low_usd,142746802,"DEX volume 7d, 95% CI low","bootstrap, 1,000 resamples"
+dex_volume_7d_ci_high_usd,258177618,"DEX volume 7d, 95% CI high","bootstrap, 1,000 resamples"
+jupiter_volume_24h_usd,21007890,"Jupiter-reported 24h volume, same 19 tokens","Jupiter token API stats24h, fetched 2026-12-14 16:02 UTC"
+jupiter_organic_volume_24h_usd,351871,"Of which ""organic"" per Jupiter",Jupiter token API stats24h
+antx_supply,15000100,ANTx supply (excluded),getTokenSupply (node)
+antx_issuer_share_pct,98.7,Share of ANTx in the issuer wallet,getTokenAccountsByOwner (node)
+holders_max_diff_vs_jupiter_pct,0.39,"Largest gap between node holder count and Jupiter holderCount, any token",node vs Jupiter

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do tokenized stocks move on-chain? xStocks on Solana</title>
+<meta name="claude:search" content="A one-question data report on tokenized stocks (xStocks) on Solana: where their value sits and what their on-chain activity really is. Bar charts of holder types, transaction types and DEX venues, a per-token table, and a method section with sources and checks for every figure. Read straight from a Solana node.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d3);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#d4dde2,#2a3a43);--muted-bar:light-dark(#b9c6cd,#3c4d57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 56px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:16px}
+h1{font:600 clamp(30px,4.6vw,48px)/1.05 'Source Serif 4',Georgia,serif;margin:0 0 16px;max-width:22ch}
+.lede{font-size:18px;max-width:64ch;margin:0 0 28px}
+.lede b{font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:40px}
+.fig{padding:16px 16px 16px 0;border-right:1px solid var(--rule)}
+.fig:last-child{border-right:0}
+.fig p{margin:0;font-size:13px;color:var(--mute)}
+.fig strong{display:block;font:600 40px/1.1 'Source Serif 4',Georgia,serif;margin:6px 0;font-variant-numeric:tabular-nums}
+.fig .hot{color:var(--red)}
+section{margin-bottom:44px}
+h2{font:600 26px/1.15 'Source Serif 4',Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);max-width:72ch;margin:0 0 18px}
+.row{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:4px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.lab{font-size:14px;font-weight:500}
+.lab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{position:relative;height:22px;margin-right:56px}
+.bar{position:absolute;left:0;top:3px;height:16px;background:var(--slate);border-radius:0 4px 4px 0}
+.bar.mute{background:var(--muted-bar)}
+.row:first-child .bar{background:var(--red)}
+.ci{position:absolute;top:10px;height:2px;background:var(--ink)}
+.ci::before,.ci::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--ink)}
+.ci::before{left:0}.ci::after{right:0}
+.val{position:absolute;top:1px;padding-left:8px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);max-width:75ch;margin:12px 0 0}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0}
+.src b{color:var(--ink);font-weight:600}
+.answer{background:var(--panel);padding:22px 24px;border-left:4px solid var(--red)}
+.answer p{margin:0 0 10px;max-width:70ch}.answer p:last-child{margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:right;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.facts td{white-space:normal;vertical-align:top}.facts td:nth-child(2){white-space:nowrap}
+ul.m{padding-left:1.2em;max-width:78ch}ul.m li{margin-bottom:8px}
+code{font-size:13px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.fig{border-right:0;border-bottom:1px solid var(--rule)}}
+</style></head><body><main>
+<span class="tab">xStocks on Solana · snapshot 14 Dec 2026</span>
+<h1>Do tokenized stocks actually move on-chain — and when they do, where do they go?</h1>
+<p class="lede">Of <b>$864M</b> of xStocks on Solana, <b>42.9%</b> has never left the issuer's wallet, and centralized exchanges hold <b>26.5%</b> of the rest. There is plenty of on-chain activity — <b>5.87M</b> successful transactions in 7 days — but <b>47.4%</b> of them move no tokens at all, and only <b>10.1%</b> are ordinary wallet-to-wallet transfers.</p>
+
+<div class="figs">
+<div class="fig"><p>Value on Solana (19 tokens)</p><strong>$864M</strong><p>At Jupiter prices; ANTx excluded (issuer inventory).</p></div>
+<div class="fig"><p>Still in the issuer's wallet</p><strong class="hot">42.9%</strong><p>Share of value in the "xStocks Minter" wallet.</p></div>
+<div class="fig"><p>Successful transactions, last 7 days</p><strong>5.87M</strong><p>Every transaction touching the 19 mints, counted in full.</p></div>
+<div class="fig"><p>Wallet-to-wallet transfers</p><strong>10.1%</strong><p>Share of those transactions. The rest are swaps, bots and lending.</p></div>
+</div>
+
+<section id="where"><h2>Most of the value is parked with the issuer and exchanges</h2>
+<p class="sub">Share of total xStocks value by type of holder. Top owners labelled by the program that owns each account (read from the node) and by their public Solscan label.</p>
+<div class="row"><div class="lab">Issuer (xStocks Minter wallet)<small>$371M · label: Solscan public name + Jupiter &quot;dev&quot; field</small></div><div class="track"><b class="bar" style="width:100.00%"></b><span class="val" style="left:100.00%">42.9%</span></div></div>
+<div class="row"><div class="lab">Centralized exchanges<small>$130M · label: Solscan labels: Kraken x2, OKX x2, Bybit, Gate</small></div><div class="track"><b class="bar" style="width:35.20%"></b><span class="val" style="left:35.20%">15.1%</span></div></div>
+<div class="row"><div class="lab">Large unlabeled wallets<small>$101M · label: No Solscan label (3 wallets)</small></div><div class="track"><b class="bar" style="width:27.27%"></b><span class="val" style="left:27.27%">11.7%</span></div></div>
+<div class="row"><div class="lab">DeFi lending<small>$41.1M · label: Solscan labels: Kamino x2, Jupiter Lend</small></div><div class="track"><b class="bar" style="width:11.19%"></b><span class="val" style="left:11.19%">4.8%</span></div></div>
+<div class="row"><div class="lab">Top-16 owners not yet labeled<small>$29.1M · label: 2 wallets not checked on Solscan</small></div><div class="track"><b class="bar mute" style="width:7.93%"></b><span class="val" style="left:7.93%">3.4%</span></div></div>
+<div class="row"><div class="lab">Long tail (all other holders)<small>$191M · label: Holders outside the top 16</small></div><div class="track"><b class="bar mute" style="width:51.52%"></b><span class="val" style="left:51.52%">22.1%</span></div></div>
+<p class="note">No DEX pool is among the 25 largest owners. "Large unlabeled wallets" have no public label; one of them holds all 19 xStocks and may be an operational wallet.</p>
+<p class="src"><b>Source:</b> every token account of each mint via <code>getProgramAccounts</code> (Token-2022), Solana node, slot 481,511,569; labels from <code>getAccountInfo</code> + Solscan, 14 Dec 2026.</p>
+</section>
+
+<section id="moves"><h2>Half of the "activity" moves nothing</h2>
+<p class="sub">Share of successful transactions in the last 7 days, by what each one did. The total is a full count; the split comes from a random sample of 2,705 transactions. Whiskers show the 95% confidence interval.</p>
+<div class="row"><div class="lab">Touches the token, moves none (bots, empty-account creation)<small>~2.79M transactions</small></div><div class="track"><b class="bar" style="width:94.61%"></b><i class="ci" style="left:89.22%;width:10.78%" title="95% CI 44.7% – 50.1%"></i><span class="val" style="left:100.00%">47.4%</span></div></div>
+<div class="row"><div class="lab">DEX swap<small>~2.43M transactions</small></div><div class="track"><b class="bar" style="width:82.44%"></b><i class="ci" style="left:77.45%;width:10.58%" title="95% CI 38.8% – 44.1%"></i><span class="val" style="left:88.02%">41.3%</span></div></div>
+<div class="row"><div class="lab">Wallet-to-wallet transfer<small>~591,905 transactions</small></div><div class="track"><b class="bar" style="width:20.16%"></b><i class="ci" style="left:17.37%;width:5.59%" title="95% CI 8.7% – 11.5%"></i><span class="val" style="left:22.95%">10.1%</span></div></div>
+<div class="row"><div class="lab">DeFi lending<small>~65,895 transactions</small></div><div class="track"><b class="bar" style="width:2.20%"></b><i class="ci" style="left:0.80%;width:3.19%" title="95% CI 0.4% – 2.0%"></i><span class="val" style="left:3.99%">1.1%</span></div></div>
+<div class="row"><div class="lab">Transfer to/from a known CEX wallet<small>~3,682 transactions</small></div><div class="track"><b class="bar" style="width:0.20%"></b><i class="ci" style="left:0.00%;width:0.20%" title="95% CI 0.0% – 0.1%"></i><span class="val" style="left:0.20%">0.1%</span></div></div>
+<div class="row"><div class="lab">Mint or burn (issuer)<small>~260 transactions</small></div><div class="track"><b class="bar" style="width:0.00%"></b><span class="val" style="left:0.00%">0.0%</span></div></div>
+<p class="note">"Moves none" transactions call unlabeled, closed-source programs (the typical profile of arbitrage/MEV bots) or bulk-create empty token accounts. CEX transfers count only the six verified exchange wallets, so that share is a floor.</p>
+<p class="src"><b>Source:</b> <code>getSignaturesForAddress</code> per mint (full count) and <code>getTransaction</code> on a random sample of 150 per token (seed 42), Solana node, 7–14 Dec 2026. Interval: bootstrap, 1,000 resamples.</p>
+</section>
+
+<section id="venues"><h2>Trading runs through two pools</h2>
+<p class="sub">Estimated DEX volume over 7 days by venue, credited to the underlying pool rather than the aggregator that routed it.</p>
+<div class="row"><div class="lab">Raydium CLMM<small>$123M in 7 days</small></div><div class="track"><b class="bar" style="width:100.00%"></b><span class="val" style="left:100.00%">64.4%</span></div></div>
+<div class="row"><div class="lab">Orca Whirlpools<small>$36.9M in 7 days</small></div><div class="track"><b class="bar" style="width:29.97%"></b><span class="val" style="left:29.97%">19.3%</span></div></div>
+<div class="row"><div class="lab">Meteora DLMM<small>$16.2M in 7 days</small></div><div class="track"><b class="bar" style="width:13.20%"></b><span class="val" style="left:13.20%">8.5%</span></div></div>
+<div class="row"><div class="lab">Jupiter v6 (no mapped AMM)<small>$7.94M in 7 days</small></div><div class="track"><b class="bar" style="width:6.52%"></b><span class="val" style="left:6.52%">4.2%</span></div></div>
+<div class="row"><div class="lab">PumpSwap AMM<small>$2.83M in 7 days</small></div><div class="track"><b class="bar" style="width:2.33%"></b><span class="val" style="left:2.33%">1.5%</span></div></div>
+<div class="row"><div class="lab">Other (7 venues)<small>$4.12M in 7 days</small></div><div class="track"><b class="bar mute" style="width:3.42%"></b><span class="val" style="left:3.42%">2.2%</span></div></div>
+<p class="note">Estimated DEX volume: <b>$187M</b> in 7 days (95% CI $143M to $258M), about $26.7M a day. Cross-check: Jupiter reports $21M for the last 24h, inside that daily range. Jupiter's own off-chain classification counts only 1.7% of that volume as organic, which agrees with the bot-heavy picture above.</p>
+<p class="src"><b>Source:</b> the same transaction sample, swaps classified by the 17 DEX and aggregator program ids they call; USD at Jupiter prices.</p>
+</section>
+
+<section id="answer"><h2>Conclusion</h2>
+<div class="answer">
+<p><b>They move, but mostly not as investors.</b> Most of the value is parked: in the issuer's minting wallet, and in exchange custody where trades settle off-chain. What does move on-chain is dominated by automated market making and arbitrage on two venues, Raydium and Orca, plus bots that touch the token without moving it. Ordinary wallet-to-wallet transfers are 10.1% of transactions, and DeFi lending — the use only a composable token allows — holds 8.3% of circulating value.</p>
+<p>For an issuer, this means holder counts and raw transaction counts overstate distribution. The better signals are value outside issuer and exchange wallets, and organic volume.</p>
+</div></section>
+
+<section id="tokens"><h2>By token</h2>
+<p class="sub">Holders are distinct owner wallets with a balance; the Jupiter column is an independent count, for checking.</p>
+<div class="scroll"><table><thead><tr><th>Token</th><th>Value</th><th>In issuer wallet</th><th>Circulating value</th><th>Holders (node)</th><th>Holders (Jupiter)</th></tr></thead>
+<tbody>
+<tr><td>TSLAx</td><td>$83.7M</td><td>39.0%</td><td>$51.1M</td><td>71,691</td><td>71,703</td></tr>
+<tr><td>NVDAx</td><td>$83.7M</td><td>12.4%</td><td>$73.3M</td><td>238,508</td><td>238,502</td></tr>
+<tr><td>SPCXx</td><td>$82.4M</td><td>32.9%</td><td>$55.3M</td><td>70,801</td><td>70,842</td></tr>
+<tr><td>SPYx</td><td>$67.9M</td><td>22.0%</td><td>$52.9M</td><td>86,777</td><td>86,757</td></tr>
+<tr><td>MSTRx</td><td>$56.9M</td><td>11.3%</td><td>$50.4M</td><td>16,713</td><td>16,717</td></tr>
+<tr><td>QQQx</td><td>$54.7M</td><td>40.1%</td><td>$32.8M</td><td>45,305</td><td>45,309</td></tr>
+<tr><td>CRCLx</td><td>$53.6M</td><td>11.8%</td><td>$47.2M</td><td>25,618</td><td>25,619</td></tr>
+<tr><td>AAPLx</td><td>$52M</td><td>78.9%</td><td>$11M</td><td>54,995</td><td>54,996</td></tr>
+<tr><td>METAx</td><td>$49.2M</td><td>76.3%</td><td>$11.7M</td><td>43,477</td><td>43,486</td></tr>
+<tr><td>MSFTx</td><td>$46.3M</td><td>83.2%</td><td>$7.76M</td><td>45,830</td><td>45,848</td></tr>
+<tr><td>AMZNx</td><td>$43.9M</td><td>74.8%</td><td>$11M</td><td>24,296</td><td>24,312</td></tr>
+<tr><td>GOOGLx</td><td>$43.7M</td><td>17.2%</td><td>$36.2M</td><td>66,643</td><td>66,626</td></tr>
+<tr><td>HOODx</td><td>$40.4M</td><td>75.0%</td><td>$10.1M</td><td>14,105</td><td>14,115</td></tr>
+<tr><td>GLDx</td><td>$39.1M</td><td>71.5%</td><td>$11.1M</td><td>45,895</td><td>45,869</td></tr>
+<tr><td>COINx</td><td>$18.5M</td><td>37.0%</td><td>$11.7M</td><td>14,995</td><td>14,989</td></tr>
+<tr><td>AVGOx</td><td>$16.6M</td><td>53.8%</td><td>$7.65M</td><td>12,483</td><td>12,489</td></tr>
+<tr><td>MCDx</td><td>$16.1M</td><td>59.2%</td><td>$6.57M</td><td>31,373</td><td>31,357</td></tr>
+<tr><td>GMEx</td><td>$15.1M</td><td>65.2%</td><td>$5.28M</td><td>29,538</td><td>29,423</td></tr>
+</tbody></table></div>
+<p class="src"><b>Source:</b> <code>getTokenSupply</code>, <code>getProgramAccounts</code> and <code>getTokenAccountsByOwner</code> (issuer wallet), Solana node; prices and Jupiter holder counts from Jupiter's token API, 14 Dec 2026.</p>
+</section>
+
+<section id="method"><h2>Method, sources and checks</h2>
+<ul class="m">
+<li><b>Source.</b> A Solana mainnet node (Helius RPC), queried directly. Prices are Jupiter's <code>usdPrice</code>, the only off-chain input to the main figures.</li>
+<li><b>Checks.</b> Supply from the node equals an earlier independent node read for all 20 tokens, and the sum of all balances equals supply (0.0000% gap). Holder counts are within 0.39% of Jupiter's for every token. The DEX volume estimate brackets Jupiter's reported 24h volume.</li>
+<li><b>ANTx excluded.</b> Its supply is 15,000,100 tokens, of which 98.7% sits in the issuer wallet: inventory, not distribution. At market price it would outweigh the other 19 combined.</li>
+<li><b>Labels.</b> Each top owner has two sources: the program that owns the account (System Program = wallet; Kamino or Jupiter Lend = protocol) and its public name and tags on Solscan. The issuer wallet is the "dev" of all 20 mints and is named "xStocks Minter" on Solscan.</li>
+<li><b>Activity sample.</b> Failed transactions are excluded (on TSLAx, 58% fail). USD figures are reported only for DEX swaps; rarer categories have too few samples for a stable dollar estimate.</li>
+<li><b>Not covered.</b> A monthly trend since launch (too costly to rebuild transaction by transaction from a node), and flows on other chains.</li>
+</ul>
+<div class="scroll"><table class="facts"><thead><tr><th>Figure</th><th>Value</th><th>How it was measured</th></tr></thead><tbody>
+<tr><td>Value of the 19 xStocks (ANTx excluded) at Jupiter prices</td><td>$864M</td><td>getTokenSupply (node) x Jupiter usdPrice</td></tr>
+<tr><td>Value outside the issuer wallet</td><td>$493M</td><td>getTokenAccountsByOwner on issuer wallet (node)</td></tr>
+<tr><td>Successful transactions touching the 19 mints, last 7 days</td><td>5,873,544</td><td>getSignaturesForAddress per mint (node), full count</td></tr>
+<tr><td>Estimated DEX volume, last 7 days (bootstrap median)</td><td>$187M</td><td>Random sample of 2,705 tx, getTransaction (node)</td></tr>
+<tr><td>DEX volume 7d, 95% CI low</td><td>$143M</td><td>bootstrap, 1,000 resamples</td></tr>
+<tr><td>DEX volume 7d, 95% CI high</td><td>$258M</td><td>bootstrap, 1,000 resamples</td></tr>
+<tr><td>Jupiter-reported 24h volume, same 19 tokens</td><td>$21M</td><td>Jupiter token API stats24h, fetched 2026-12-14 16:02 UTC</td></tr>
+<tr><td>Of which &quot;organic&quot; per Jupiter</td><td>$352K</td><td>Jupiter token API stats24h</td></tr>
+<tr><td>ANTx supply (excluded)</td><td>15,000,100</td><td>getTokenSupply (node)</td></tr>
+<tr><td>Share of ANTx in the issuer wallet</td><td>98.7%</td><td>getTokenAccountsByOwner (node)</td></tr>
+<tr><td>Largest gap between node holder count and Jupiter holderCount, any token</td><td>0.39%</td><td>node vs Jupiter</td></tr>
+</tbody></table></div>
+</section>
+<footer>Data read 14 Dec 2026 (snapshot slot 481,511,569; activity window 7–14 Dec 2026). Scripts and raw CSVs accompany this submission.</footer>
+</main></body></html>

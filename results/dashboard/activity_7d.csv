@@ -1,0 +1,7 @@
+activity,est_transactions_7d,share_pct,ci95_low_pct,ci95_high_pct
+"Touches the token, moves none (bots, empty-account creation)",2786308,47.4,44.7,50.1
+DEX swap,2425494,41.3,38.8,44.1
+Wallet-to-wallet transfer,591905,10.1,8.7,11.5
+DeFi lending,65895,1.1,0.4,2.0
+Transfer to/from a known CEX wallet,3682,0.1,0.0,0.1
+Mint or burn (issuer),260,0.0,,
