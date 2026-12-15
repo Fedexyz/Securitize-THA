@@ -1,11 +1,11 @@
 # Working with AI — Part 2A
 
-**Tool:** Claude (Claude Code, desktop app). I worked in Italian, my first language; quotes below are translated. **Usage limits:** none on Claude. The free Helius plan's request limits made a full transaction history since June 2025 impractical (TSLAx alone has ~112k transactions a day), so the activity analysis covers the last 7 days.
+**Tool:** Claude (Claude Code, desktop app). **Usage limits:** none on Claude. The free Helius plan's request limits made a full transaction history since June 2025 impractical (TSLAx alone has ~112k transactions a day), so the activity analysis covers the last 7 days.
 
 ## Links to conversations
-Claude Code has no public share link, so the transcripts are exported (my messages and Claude's replies verbatim, tool output left out). Italian originals, with English translations by Claude:
-- Session 1, choosing the question and first supply read (14 Dec, 15:36–16:20 UTC): [original](https://github.com/Fedexyz/Securitize-exercise-/blob/main/ai-log/session1-main-question-and-planning.md), [English](https://github.com/Fedexyz/Securitize-exercise-/blob/main/ai-log/en/session1-main-question-and-planning.md)
-- Session 2, node data, dashboard and repository (14 Dec, 16:18–21:10 UTC): [original](https://github.com/Fedexyz/Securitize-exercise-/blob/main/ai-log/session2-data-dashboard-repo.md), [English](https://github.com/Fedexyz/Securitize-exercise-/blob/main/ai-log/en/session2-data-dashboard-repo.md)
+Claude Code has no public share link, so the transcripts are exported (my messages and Claude's replies, tool output left out) and translated into English:
+- Session 1, choosing the question and first supply read (14 Dec, 15:36–16:20 UTC): [transcript](https://github.com/Fedexyz/Securitize-exercise-/blob/main/ai-log/en/session1-main-question-and-planning.md)
+- Session 2, node data, dashboard and repository (14 Dec, 16:18–21:10 UTC): [transcript](https://github.com/Fedexyz/Securitize-exercise-/blob/main/ai-log/en/session2-data-dashboard-repo.md)
 
 ## Context I gave it
 - **The brief, pasted as it was:** one question, at least one chart, a short conclusion, a source and check for every number, data from a node or indexer.
