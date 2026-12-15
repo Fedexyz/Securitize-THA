@@ -1,5 +1,5 @@
 # Session 1 — main session: choosing the question, reading supply, planning
-**English translation by Claude of the Italian original, [`../session1-main-question-and-planning.md`](../session1-main-question-and-planning.md).** The original is the record; this is a translation for reviewers. Typos in my messages are not reproduced. Tool calls are shown as one line each; tool outputs, system prompts and screenshots are left out.
+**English translation of the original Claude Code session.** Typos in my messages are not reproduced. Tool calls are shown as one line each; tool outputs, system prompts and screenshots are left out.
 
 ---
 **User** (2026-12-14 15:36 UTC):

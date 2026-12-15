@@ -1,5 +1,5 @@
 # Session 2 — data from the Solana node, dashboard, repository
-**English translation by Claude of the Italian original, [`../session2-data-dashboard-repo.md`](../session2-data-dashboard-repo.md).** The original is the record; this is a translation for reviewers. Typos in my messages are not reproduced. Tool calls are shown as one line each; tool outputs, system prompts and screenshots are left out. Replies that Claude wrote in English in the original are kept as they were.
+**English translation of the original Claude Code session.** Typos in my messages are not reproduced. Tool calls are shown as one line each; tool outputs, system prompts and screenshots are left out. Replies that Claude wrote in English in the original are kept as they were.
 
 ---
 **Brief from session 1** (2026-12-14 16:18 UTC), written by Claude in the main session to start this one:
